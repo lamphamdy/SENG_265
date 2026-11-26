@@ -1,0 +1,28 @@
+package Model;
+
+public class Tenant extends Person{
+    private EmploymentStatus employmentStatus;
+    private int creditRatingScore;
+    private String emergencyContact;
+
+    public Tenant(String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus employmentStatus, int creditRatingScore, String emergencyContact) {
+        super(firstName, lastName, primaryAddress, phoneNumber, emailAddress);
+        this.employmentStatus = employmentStatus;
+        this.creditRatingScore = creditRatingScore;
+        this.emergencyContact = emergencyContact;
+    }
+
+    //GETTER
+    //set up getters for new variables
+    public EmploymentStatus getEmploymentStatus() {
+        return employmentStatus;
+    }
+    
+    public int getCreditRatingScore() {
+        return creditRatingScore;
+    }
+
+    public String getEmergencyContact() {
+        return emergencyContact;
+    }
+}
