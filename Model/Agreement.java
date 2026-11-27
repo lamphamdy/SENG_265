@@ -1,5 +1,5 @@
 package Model;
 
-public class Agreement {
+public abstract class Agreement {
     
 }
