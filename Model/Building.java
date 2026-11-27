@@ -1,5 +1,5 @@
 package Model;
 
-public class Building {
+public abstract class Building {
 
 }
