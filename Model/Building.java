@@ -1,7 +1,11 @@
 package Model;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.util.ArrayList;
+=======
+public abstract class Building {
+>>>>>>> 9cc5fbf913d2a8b945b2de21834b3528dc218d6a
 
 public class Building {
 =======
