@@ -1,5 +1,4 @@
 package Model;
 
-public abstract class Property {
-    
+public class Property {
 }

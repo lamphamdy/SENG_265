@@ -1,16 +1,8 @@
 package Model;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 import java.util.ArrayList;
-=======
-public abstract class Building {
->>>>>>> 9cc5fbf913d2a8b945b2de21834b3528dc218d6a
 
 public class Building {
-=======
-public abstract class Building {
->>>>>>> 9cc5fbf913d2a8b945b2de21834b3528dc218d6a
 
     // Initializing attributes
 
@@ -70,8 +62,23 @@ public abstract class Building {
         this.zone = zone;
     }
 
+    // functions for adding/removing apartments
+
     public void addApartment(Apartment apartment) {
         this.apartments.add(apartment);
+        System.out.println("Apartment successfully added.");
     }
+    
+    public void removeApartment(Apartment apartment) { 
+            boolean apartmentremoved = this.apartments.remove(apartment);
+            
+            if (apartmentremoved == false) {
+                System.out.println("Apartment not found.");
+
+            } else {
+                System.out.println("Apartment removed.");
+            }
+    }
+
     
 }     
