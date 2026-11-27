@@ -1,8 +1,12 @@
 package Model;
 
+<<<<<<< HEAD
 import java.util.ArrayList;
 
 public class Building {
+=======
+public abstract class Building {
+>>>>>>> 9cc5fbf913d2a8b945b2de21834b3528dc218d6a
 
     // Initializing attributes
 
