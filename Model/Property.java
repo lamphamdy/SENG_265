@@ -12,10 +12,14 @@ public abstract class Property {
     private PropertyStatus propertyStatus;
     private CityZone zone;
     private PropertyOwner propertyOwner;
+    private double price;
 
     // constructor
 
-    public Property(String propertyID, PropertyType propertyType, int squareMetersArea, int totalRooms, int totalBathrooms, PropertyStatus propertyStatus, CityZone zone) {
+    public Property(String propertyID, PropertyType propertyType, 
+    int squareMetersArea, int totalRooms, int totalBathrooms, 
+    PropertyStatus propertyStatus, CityZone zone, PropertyOwner propertyOwner,
+     double price) {
         this.propertyID = propertyID;
         this.propertyType = propertyType;
         this.squareMetersArea = squareMetersArea;
@@ -23,7 +27,9 @@ public abstract class Property {
         this.totalBathrooms = totalBathrooms;
         this.propertyStatus = propertyStatus;
         this.zone = zone;
-        
+        this.propertyOwner = propertyOwner;
+        this.price = price;
+
     }
     
     // getter functions
@@ -56,6 +62,14 @@ public abstract class Property {
         return this.zone;
     }
 
+    public PropertyOwner getPropertyOwner() {
+        return this.propertyOwner;
+    }
+
+    public double getPrice() {
+        return this.price;
+    }
+
     // setter functions
 
     public void setPropertyID(String propertyID) {
@@ -86,6 +100,12 @@ public abstract class Property {
         this.zone = zone;
     }
 
+    public void setPropertyOwner(PropertyOwner propertyOwner) {
+        this.propertyOwner = propertyOwner;
+    }
     
+    public void setPrice(double price) {
+        this.price = price;
+    }
 }
 
