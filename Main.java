@@ -21,9 +21,20 @@ public class Main {
             String choice = input.nextLine();
 
             switch (choice) {
-                case "1": registerPerson(); break;
+                case "1": registerClient(); break; 
+                case "2": listClient(); break; 
+                case "3": updateClient(); break; 
+                case "4": deleteClient(); break; 
+                case "0": running = false; break; 
+                default: System.out.println("Invalid option. Please choose a number from the menu.");
             }
         }
     }
+
+    private static void loadData () {}
+    private static void registerClient () {}
+    private static void listClient () {}
+    private static void updateClient () {}
+    private static void deleteClient () {}
 
 }
