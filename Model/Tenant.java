@@ -25,4 +25,15 @@ public class Tenant extends Person{
     public String getEmergencyContact() {
         return emergencyContact;
     }
+
+    //SETTER
+    public void setEmploymentSatus (EmploymentStatus employmentStatus){
+        this.employmentStatus = employmentStatus;
+    }
+
+    public void setCreditRatingScore (int creditRatingScore) {
+        if (creditRatingScore < 300 || creditRatingScore > 900) {
+            throw new IllegalArgumentException("");
+        }
+    }
 }
