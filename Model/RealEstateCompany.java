@@ -10,7 +10,7 @@ public class RealEstateCompany {
     private List<Agreement> agreements;
     private int nextPersonNumber = 1;
 
-    public RealEstateCompany(String name, List<Person> persons, List<Property> properties, List<Building> buildings, List<Agreement> agreements) {
+    public RealEstateCompany(String name) {
         this.name = name;
         this.persons = new ArrayList<>(); // Create a new ArrayList to avoid external modification
         this.properties = new ArrayList<>();
@@ -71,32 +71,36 @@ public class RealEstateCompany {
     //check if the person is link to any agreement/properties
     private boolean isPersonLinked (String personId) {
         //check every agreement
-        for (int i = 0; i < agreements.size(); i++) {
-            if(Agreements.get(i).getPropertyOwner().getPersonId().equals(personId) || agreements.get(i).getTenant().getPersonId().equals(personId)) {
-                return true;
-            }
-        }
-
+        // for (int i = 0; i < agreements.size(); i++) {
+        //     if(Agreements.get(i).getPropertyOwner().getPersonId().equals(personId) || agreements.get(i).getTenant().getPersonId().equals(personId)) {
+        //         return true;
+        //     }
         //check every properties
         // for (int i = 0; i < properties.size(); i++) {
         //     if(){}
         //     return false;
         // }
-    }
-    
+        return false;
+        }
 
+    
+    //update Person
     public boolean updatePerson (String personId, String newPhoneNumber, String newEmailAddress, String newPrimaryAddress) {
         //check if person exist
         Person person = findPerson(personId);
         if (person == null) {
             return false;
         }
+        //make sure the email address is not used already
+        if (newEmailAddress != null && isPersonExist(newEmailAddress) && !newEmailAddress.equalsIgnoreCase(person.getEmailAddress())) {
+            return false;
+        } 
 
         //update: make sure the change is not null (change can't be null!)
         if (newPhoneNumber != null) {
             person.setPhoneNumber(newPhoneNumber);
         }
-        if (newEmailAddress != null) {
+        if (newEmailAddress != null){
             person.setEmailAddress(newEmailAddress);
         }
         if (newPrimaryAddress != null) {
@@ -106,8 +110,20 @@ public class RealEstateCompany {
         return true;
     }
 
+    //delete person
+    public boolean deletePerson (String personId) {
+        //check if the person exist
+        Person person = findPerson(personId);
+        if (person == null) {
+            return false;
+        }
 
-
+        if (isPersonExist(person.getEmailAddress())) {
+            return false;
+        }
+        persons.remove(person);
+        return true;
+    }
 
     
 }

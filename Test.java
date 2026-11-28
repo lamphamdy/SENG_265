@@ -2,7 +2,7 @@ import Model.*;
 
 public class Test {
     public static void main(String[] args) {
-        RealEstateCompany company = new RealEstateCompany("Test Real Estate", null, null, null, null);
+        RealEstateCompany company = new RealEstateCompany("Test Real Estate");
 
         //Test Registering people
         PropertyOwner john = new PropertyOwner("John", "Doe", "XX-JANE Street",  "1112223334", "johndoe@gmail.com", "123456789", "TX-12", PayoutMethod.E_TRANSFER, 0.12);
