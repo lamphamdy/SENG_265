@@ -38,7 +38,7 @@ public class Building extends Property{
         return this.buildingAddress;
     }
 
-    public String getbuildingID() {
+    public String getBuildingID() {
         return this.buildingID;
     }
 

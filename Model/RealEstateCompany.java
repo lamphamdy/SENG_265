@@ -1,6 +1,6 @@
 package Model;
-import java.util.List; //List's come from Java libaries, so we need to import them
-import java.util.ArrayList;
+import java.util.ArrayList; //List's come from Java libaries, so we need to import them
+import java.util.List;
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
@@ -125,5 +125,30 @@ public class RealEstateCompany {
         return true;
     }
 
-    
+    // register apartment
+
+    public void registerApartment(Apartment apartment, String buildingID) {
+
+        for (int i = 0; i < properties.size(); i++) {
+
+            if(properties.get(i) instanceof Building) {
+
+                Building building = (Building) properties.get(i);
+
+               if (building.getBuildingID().equals(buildingID)) {
+
+                    building.getApartments().add(apartment);
+                    properties.add(apartment);
+                    System.out.println("Apartment Added");
+                    return;
+                }
+            }
+        }    
+    }
+
+    public void registerHouse(House house) {
+
+        properties.add(house);
+        System.out.println("House Added");
+    }
 }
