@@ -1,6 +1,6 @@
 package Model;
 
-public class Apartment {
+public class Apartment extends Property{
     
     // Initializing attributes
 
@@ -9,8 +9,9 @@ public class Apartment {
 
     // Constructor
 
-    public Apartment(int unitNumber, int floorNumber) {
+    public Apartment(String propertyID, PropertyType propertyType, int squareMetersArea, int totalRooms, PropertyStatus propertyStatus, int unitNumber, int floorNumber) {
 
+        super(propertyID, propertyType, squareMetersArea, totalRooms, propertyStatus);
         this.unitNumber = unitNumber;
         this.floorNumber = floorNumber;
 

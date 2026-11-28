@@ -2,23 +2,22 @@ package Model;
 
 import java.util.ArrayList;
 
-public class Building {
+public class Building extends Property{
 
     // Initializing attributes
 
     private String buildingName;
     private String buildingAddress;
     private String buildingID;
-    private CityZone zone;
     private ArrayList<Apartment> apartments;
 
     // Constructor
 
-    public Building(String buildingName, String buildingAddress, String buildingID, CityZone zone, ArrayList<Apartment> apartments) {
+    public Building(String propertyID, PropertyType propertyType, int squareMetersArea, int totalRooms, PropertyStatus propertyStatus, String buildingName, String buildingAddress, String buildingID, ArrayList<Apartment> apartments) {
+        super(propertyID, propertyType, squareMetersArea, totalRooms, propertyStatus);
         this.buildingName = buildingName;
         this.buildingAddress = buildingAddress;
         this.buildingID = buildingID;
-        this.zone = zone;
         this.apartments = apartments;
     }
 
@@ -36,9 +35,6 @@ public class Building {
         return this.buildingID;
     }
 
-    public CityZone getZone() {
-        return this.zone;
-    }
 
     public ArrayList<Apartment> getApartments() {
         return this.apartments;
@@ -58,9 +54,7 @@ public class Building {
         this.buildingID = ID;
     }
 
-    public void setZone(CityZone zone) {
-        this.zone = zone;
-    }
+
 
     // functions for adding/removing apartments
 
@@ -80,5 +74,6 @@ public class Building {
             }
     }
 
+    // functions for 
     
 }     
