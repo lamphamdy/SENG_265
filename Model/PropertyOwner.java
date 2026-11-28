@@ -32,4 +32,13 @@ public class PropertyOwner extends Person {
     public double getComissionAgreementRate() {
         return commissionAgreementRate;
     }
+
+    //setters
+    public void setBankAccountNo(String bankAccountNo) {
+        this.bankAccountNo = bankAccountNo;
+    }
+
+    public void setPreferredPayoutMethod(PayoutMethod preferredPayoutMethod) {
+        this.preferredPayoutMethod = preferredPayoutMethod;
+    }
 }
