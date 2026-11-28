@@ -9,9 +9,14 @@ public class Apartment extends Property{
 
     // Constructor
 
-    public Apartment(String propertyID, PropertyType propertyType, int squareMetersArea, int totalRooms, PropertyStatus propertyStatus, int unitNumber, int floorNumber) {
+    public Apartment(String propertyID, PropertyType propertyType,
+     int squareMetersArea, int totalRooms, int totalBathrooms, 
+     PropertyStatus propertyStatus, CityZone zone, PropertyOwner propertyOwner,
+      double price, int unitNumber, int floorNumber) {
 
-        super(propertyID, propertyType, squareMetersArea, totalRooms, propertyStatus);
+        super(propertyID, propertyType, squareMetersArea, totalRooms,
+        totalBathrooms, propertyStatus, zone, propertyOwner, price);
+        
         this.unitNumber = unitNumber;
         this.floorNumber = floorNumber;
 

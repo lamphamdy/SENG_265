@@ -13,8 +13,15 @@ public class Building extends Property{
 
     // Constructor
 
-    public Building(String propertyID, PropertyType propertyType, int squareMetersArea, int totalRooms, PropertyStatus propertyStatus, String buildingName, String buildingAddress, String buildingID, ArrayList<Apartment> apartments) {
-        super(propertyID, propertyType, squareMetersArea, totalRooms, propertyStatus);
+    public Building(String propertyID, PropertyType propertyType, 
+    int squareMetersArea, int totalRooms, int totalBathrooms, 
+    PropertyStatus propertyStatus, CityZone zone, PropertyOwner propertyOwner,
+    double price, String buildingName, String buildingAddress, 
+    String buildingID, ArrayList<Apartment> apartments) {
+
+        super(propertyID, propertyType, squareMetersArea, totalRooms,
+        totalBathrooms, propertyStatus, zone, propertyOwner, price);
+
         this.buildingName = buildingName;
         this.buildingAddress = buildingAddress;
         this.buildingID = buildingID;
@@ -54,26 +61,4 @@ public class Building extends Property{
         this.buildingID = ID;
     }
 
-
-
-    // functions for adding/removing apartments
-
-    public void addApartment(Apartment apartment) {
-        this.apartments.add(apartment);
-        System.out.println("Apartment successfully added.");
-    }
-    
-    public void removeApartment(Apartment apartment) { 
-            boolean apartmentremoved = this.apartments.remove(apartment);
-            
-            if (apartmentremoved == false) {
-                System.out.println("Apartment not found.");
-
-            } else {
-                System.out.println("Apartment removed.");
-            }
-    }
-
-    // functions for 
-    
 }     
