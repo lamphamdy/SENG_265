@@ -28,6 +28,9 @@ public class Tenant extends Person{
 
     //SETTER
     public void setEmploymentSatus (EmploymentStatus employmentStatus){
+        if (employmentStatus == null) {
+            throw new IllegalArgumentException("Employment status required");
+        }
         this.employmentStatus = employmentStatus;
     }
 
