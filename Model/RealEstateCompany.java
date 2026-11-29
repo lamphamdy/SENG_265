@@ -264,6 +264,11 @@ public class RealEstateCompany {
         }
         return null;
     }
+    //list all properties
+    public List<Property> getProperties() {
+        return List.copyOf(properties);
+    }
+    
     //generate agreement id
     private String generateAgreementId() {
         String id = String.format("A-%04d", nextAgreementNumber);
