@@ -27,7 +27,7 @@ public class Tenant extends Person{
     }
 
     //SETTER
-    public void setEmploymentSatus (EmploymentStatus employmentStatus){
+    public void setEmploymentStatus (EmploymentStatus employmentStatus){
         if (employmentStatus == null) {
             throw new IllegalArgumentException("Employment status required");
         }
@@ -38,5 +38,13 @@ public class Tenant extends Person{
         if (creditRatingScore < 300 || creditRatingScore > 900) {
             throw new IllegalArgumentException("");
         }
+        this.creditRatingScore = creditRatingScore;
+    }
+
+    public void setEmergencyContact (String emergencyContact) {
+        if (emergencyContact == null || emergencyContact.isBlank()) {
+            throw new IllegalArgumentException("");
+        }
+        this.emergencyContact = emergencyContact;
     }
 }
