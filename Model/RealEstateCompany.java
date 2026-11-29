@@ -246,7 +246,7 @@ public class RealEstateCompany {
 
         for (int i = 0; i < building.getApartments().size(); i++) {
 
-                properties.remove(building.getApartments().get(i));
+            properties.remove(building.getApartments().get(i));
         }
 
         properties.remove(building);
