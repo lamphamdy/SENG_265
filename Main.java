@@ -15,6 +15,7 @@ public class Main {
             System.out.println("2. List clients");
             System.out.println("3. Update client");
             System.out.println("4. Delete client");
+            System.out.println("5. Rent a property");
             System.out.println("0. Exit");
             System.out.println("Choose: ");
             
@@ -25,6 +26,7 @@ public class Main {
                 case "2": listClient(); break; 
                 case "3": updateClient(); break; 
                 case "4": deleteClient(); break; 
+                case "5": rentProperty(); break;
                 case "0": running = false; break; 
                 default: System.out.println("Invalid option. Please choose a number from the menu.");
             }
@@ -112,3 +114,5 @@ public class Main {
     private static void deleteClient () {}
 
 }
+
+    private static void rentProperty () {}
