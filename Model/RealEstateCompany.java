@@ -2,6 +2,7 @@ package Model;
 import java.time.LocalDate; //List's come from Java libaries, so we need to import them
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Comparator;;
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
@@ -400,7 +401,26 @@ public void sellProperty(String propertyID, String sellerID, String buyerID, dou
         return transactions;
     }
 
-}
+    //FR-05: search properties using a filter
+    public List<Property> searchProperty (SearchFilter filter) {
+        List<Property> results = new ArrayList<>();
+
+        for (Property p : properties) {
+            if (p instanceof Building) {
+                continue; //Buildings cant be rented or sold -> MOVE ON
+            }
+            if (p.isFiltersMatch(filter)) { //2.3.1: each property checks itself (in our FR-01 diagram)
+                results.add(p); //2.3.3: add to the results
+            }
+        }
+        sortProperties(results, filter.getSortBy()); //2.3.4
+        return results;
+    }   
+    //2.3.4: sort the filtered results
+    private void sortProperties (List<Property> results, SortOption sortBy) {
+        if (sortBy == null) {
+            return;
+        }
         if (sortBy == SortOption.PRICE) {
             results.sort(Comparator.comparingDouble(Property::getPrice));
         } else if (sortBy == SortOption.ZONE) {
@@ -410,6 +430,30 @@ public void sellProperty(String propertyID, String sellerID, String buyerID, dou
         }
     }
 
+    //FR-07: estimate rent and management amounts for property
+    public RentEstimate estimateRent (String propertyId) {
+        Property property = findProperty(propertyId);
+        if (property == null) {
+            throw new IllegalArgumentException("Property can't be empty");
+        }
+        if (property instanceof Building) {
+            throw new IllegalArgumentException("Estimation are for houses and apartments, not buildings");
+        }
+        
+        CityZone zone = property.getZone();
+        if(!zone.hasRateData()) {
+            throw new IllegalArgumentException("This zone has not rate data");
+        }
+        double area = property.getSquareMetersArea();
+        if (area <= 0) {
+            throw new IllegalArgumentException("Property area must be positive");
+        }
+        double suggestedRent = area * zone.getRentRatePerSqm();
+        double managementFee = suggestedRent * zone.getManagementFeePercentage();
+        double maintenanceCost = area * zone.getMaintenanceCost();
+
+        return new RentEstimate(suggestedRent, managementFee, maintenanceCost);
+    }
 
     
 }
