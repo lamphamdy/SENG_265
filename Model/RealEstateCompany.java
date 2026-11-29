@@ -1,8 +1,7 @@
 package Model;
-import java.util.ArrayList; //List's come from Java libaries, so we need to import them
-import java.util.Comparator;
+import java.time.LocalDate; //List's come from Java libaries, so we need to import them
+import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalDate;
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
@@ -140,6 +139,7 @@ public class RealEstateCompany {
 
     /*
 
+    FR - 02
     THE FOLLOWING FUNCTIONS ARE FOR REGISTERING/REMOVING APARTMENTS
 
     registerApartment:
@@ -301,7 +301,8 @@ public class RealEstateCompany {
         Tenant tenant = (Tenant) person; // switch type to person
 
         //Create the agreement
-        RentalAgreement rental = new RentalAgreement(companyFeePercentage, generateAgreementId(), LocalDate.now(), tenant, property.getPropertyOwner(), startDate, endDate, monthlyRent, deposit, frequency);
+        RentalAgreement rental = new RentalAgreement(companyFeePercentage, generateAgreementId(), LocalDate.now(), 
+        tenant, property.getPropertyOwner(), startDate, endDate, monthlyRent, deposit, frequency);
 
         agreements.add(rental);
         property.setPropertyStatus(PropertyStatus.RENTED);
@@ -309,26 +310,97 @@ public class RealEstateCompany {
         return rental;
     }
 
-    //FR-05: search properties using a filter
-    public List<Property> searchProperty (SearchFilter filter) {
-        List<Property> results = new ArrayList<>();
+    // FR-04: Sell a property
 
-        for (Property p : properties) {
-            if (p instanceof Building) {
-                continue; //Buildings cant be rented or sold -> MOVE ON
-            }
-            if (p.isFiltersMatch(filter)) { //2.3.1: each property checks itself (in our FR-01 diagram)
-                results.add(p); //2.3.3: add to the results
-            }
+public void sellProperty(String propertyID, String sellerID, String buyerID, double salePrice) {
+
+    Property property = findProperty(propertyID);
+
+    //Checks if property exists
+    if (property == null) {
+        throw new IllegalArgumentException("Property not found");
+    }
+
+    // Checking if property is available
+    if (property.getPropertyStatus() != PropertyStatus.AVAILABLE) {
+        throw new IllegalArgumentException("Property is not available");
+    }
+
+    // establishing buyer and sellers
+    Person seller = findPerson(sellerID);
+    Person buyer = findPerson(buyerID);
+
+    //Checking if seller owns the property
+    if (seller == null || seller != property.getPropertyOwner()) {
+        throw new IllegalArgumentException("Seller is not the property owner");
+    }
+    //Checking if buyer is registered
+    if (buyer == null) {
+        throw new IllegalArgumentException("Buyer is not registered");
+    }
+    // Checking if buyer is a Property Owner
+    if (!(buyer instanceof PropertyOwner)) {
+        throw new IllegalArgumentException("Buyer must register as a property owner before sale.");
+    }
+    // Checking if sale price is a valid number
+    if (!Double.isFinite(salePrice) || salePrice < 0) {
+        throw new IllegalArgumentException("Invalid sale price");
+    }
+
+    // establishing new and old owners
+    PropertyOwner newOwner = (PropertyOwner) buyer;
+    PropertyOwner oldOwner = property.getPropertyOwner();
+
+    // setting commision prices and sellers net gain
+    double commission = salePrice * oldOwner.getCommissionAgreementRate();
+    double sellerNetAmount = salePrice - commission;
+
+    // set buyer to new property owner, set property status to sold, set price to salPrice
+    property.setPropertyOwner(newOwner);
+    property.setPropertyStatus(PropertyStatus.SOLD);
+    property.setPrice(salePrice);
+
+   // make sure to add a section in the CLI for stating the commission and sellerNetAmount
+}
+    //FR-06 REPORT TRANSACTION PERIOD
+    public ArrayList<Agreement> reportTransations(LocalDate startDate, LocalDate endDate, 
+    boolean includeRentals, boolean includeSales) {
+
+
+        // throw illegalargumentexception if startdate is after enddate
+        if (startDate.isAfter(endDate)) {
+            throw new IllegalArgumentException("Invalid date range");
         }
-        sortProperties(results, filter.getSortBy()); //2.3.4
-        return results;
-    }   
-    //2.3.4: sort the filtered results
-    private void sortProperties (List<Property> results, SortOption sortBy) {
-        if (sortBy == null) {
-            return;
+
+        // initialize new array with valid transactions
+        ArrayList<Agreement> transactions = new ArrayList<>();
+
+        // iterating through all the agreements
+        for (int i = 0; i < agreements.size(); i++) {
+
+            // date of current iteration of agreement
+            LocalDate transactionDate = agreements.get(i).getCreationDate();
+
+            // checking if current transaction date is within the boundary
+            if (transactionDate.isBefore(startDate) || transactionDate.isAfter(endDate)) {
+                continue;
+            }
+
+            // add rental agreement if includeRentals is true
+            if (includeRentals && agreements.get(i) instanceof RentalAgreement) {
+                transactions.add(agreements.get(i));
+            }
+            // add sale agreement if includeSales is true
+            if (includeSales && agreements.get(i) instanceof SaleAgreement) {
+                transactions.add(agreements.get(i));
+            }
+                //make sure to add a section in the CLI for if the list has a length of zero
         }
+        
+        return transactions;
+    }
+
+}
         if (sortBy == SortOption.PRICE) {
             results.sort(Comparator.comparingDouble(Property::getPrice));
         } else if (sortBy == SortOption.ZONE) {
