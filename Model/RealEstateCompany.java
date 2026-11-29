@@ -1,5 +1,6 @@
 package Model;
 import java.util.ArrayList; //List's come from Java libaries, so we need to import them
+import java.util.Comparator;
 import java.util.List;
 import java.time.LocalDate;
 
@@ -308,6 +309,34 @@ public class RealEstateCompany {
         return rental;
     }
 
+    //FR-05: search properties using a filter
+    public List<Property> searchProperty (SearchFilter filter) {
+        List<Property> results = new ArrayList<>();
+
+        for (Property p : properties) {
+            if (p instanceof Building) {
+                continue; //Buildings cant be rented or sold -> MOVE ON
+            }
+            if (p.isFiltersMatch(filter)) { //2.3.1: each property checks itself (in our FR-01 diagram)
+                results.add(p); //2.3.3: add to the results
+            }
+        }
+        sortProperties(results, filter.getSortBy()); //2.3.4
+        return results;
+    }   
+    //2.3.4: sort the filtered results
+    private void sortProperties (List<Property> results, SortOption sortBy) {
+        if (sortBy == null) {
+            return;
+        }
+        if (sortBy == SortOption.PRICE) {
+            results.sort(Comparator.comparingDouble(Property::getPrice));
+        } else if (sortBy == SortOption.ZONE) {
+            results.sort(Comparator.comparing(Property::getZone));
+        } else if (sortBy == SortOption.AVAILABILITY) {
+            results.sort(Comparator.comparing(Property::getPropertyStatus));
+        }
+    }
 
     
 }

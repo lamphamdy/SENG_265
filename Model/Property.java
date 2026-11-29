@@ -107,5 +107,26 @@ public abstract class Property {
     public void setPrice(double price) {
         this.price = price;
     }
+
+    //checking if the property match the filter
+    public boolean isFiltersMatch(SearchFilter filter) {
+        if(filter.getZone() != null && filter.getZone() != getZone()) {
+            return false;
+        }
+
+        if (filter.getMinPrice() > getPrice() || filter.getMaxPrice() < getPrice()) {
+            return false;
+        }
+
+        if(filter.getStatus() != null && filter.getStatus() != getPropertyStatus()) {
+            return false;
+        }
+
+        if(filter.getType() != null && filter.getType() != getPropertyType()) {
+            return false;
+        }
+
+        return true;
+    }
 }
 
