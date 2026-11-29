@@ -113,6 +113,6 @@ public class Main {
 }
     private static void deleteClient () {}
 
-}
+     private static void rentProperty () {}
 
-    private static void rentProperty () {}
+}
