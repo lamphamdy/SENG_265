@@ -6,7 +6,6 @@ public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
     private List<Person> persons;
     private List<Property> properties;
-    private List<Building> buildings;
     private List<Agreement> agreements;
     private int nextPersonNumber = 1;
 
@@ -14,7 +13,6 @@ public class RealEstateCompany {
         this.name = name;
         this.persons = new ArrayList<>(); // Create a new ArrayList to avoid external modification
         this.properties = new ArrayList<>();
-        this.buildings = new ArrayList<>();
         this.agreements = new ArrayList<>();
     }
 
@@ -136,6 +134,25 @@ public class RealEstateCompany {
         return true;
     }
 
+
+    /*
+
+    THE FOLLOWING FUNCTIONS ARE FOR REGISTERING/REMOVING APARTMENTS
+
+    registerApartment:
+        - Searches through arraylist of properties
+        - Checks if it is a building
+        - If the building IDs match then register the apartment in that building
+        - Add the apartment to the arraylist of properties
+
+    removeApartment:
+        - Searches through arraylist of properties
+        - Checks if it is a building
+        - If the building IDs match then remove the apartment from building
+        - Remove the apartment from the arraylist of properties
+
+    */
+
     // register apartment
 
     public void registerApartment(Apartment apartment, String buildingID) {
@@ -150,16 +167,88 @@ public class RealEstateCompany {
 
                     building.getApartments().add(apartment);
                     properties.add(apartment);
-                    System.out.println("Apartment Added");
                     return;
                 }
             }
         }    
     }
+    
+    // remove apartment
+
+    public void removeApartment(Apartment apartment, String buildingID) {
+        
+        for (int i = 0; i < properties.size(); i++) {
+
+            if (properties.get(i) instanceof Building) {
+
+                Building building = (Building) properties.get(i);
+
+                if (building.getBuildingID().equals(buildingID)) {
+
+                    if (building.getApartments().remove(apartment)) {
+                         properties.remove(apartment);
+                        
+                    }
+
+                    return;
+                }
+            }
+        }
+    }
+
+
+    /*
+    THE FOLLOWING FUNCTIONS ARE FOR REGISTERING/REMOVING HOUSES:
+
+    registerHouse:
+        - adds it directly to the properties arraylist.
+
+    removeHouse:
+        - removes house from the properties arraylist.
+    */
+
+    // register house
 
     public void registerHouse(House house) {
-
         properties.add(house);
-        System.out.println("House Added");
     }
-}
+
+    //remove house
+
+    public void removeHouse(House house) {
+        properties.remove(house);
+    }
+
+    /*
+
+    THE FOLLOWING FUNCTIONS ARE FOR REGISTERING/REMOVING BUILDINGS:
+
+    registerBuiding:
+        - adds it directly to the properties arraylist.
+
+    removeBuilding:
+        - first removes all buildings apartments from the properties arraylist.
+        - then removes the building from the properties arraylist.
+
+    */
+    
+    // register building
+
+    public void registerBuildling(Building building) {
+        properties.add(building);
+    }
+
+    //remove building
+
+    public void removeBuilding(Building building) {
+
+        for (int i = 0; i < building.getApartments().size(); i++) {
+
+                properties.remove(building.getApartments().get(i));
+        }
+
+        properties.remove(building);
+
+        }
+    }
+
