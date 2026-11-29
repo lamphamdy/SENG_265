@@ -55,9 +55,13 @@ public class RealEstateCompany {
         persons.add(person);
     }
 
-    //FR-09:
+    public List<Person> getPersons() {
+        return List.copyOf(persons);
+    }
+
+    //FR-08:
     //find person and return the person information
-    private Person findPerson (String personId) {
+    public Person findPerson (String personId) {
         for (int i = 0; i < persons.size(); i++) {
             if (persons.get(i).getPersonId().equals(personId)) {
                 return persons.get(i);
@@ -67,17 +71,24 @@ public class RealEstateCompany {
     }
     
     //check if the person is link to any agreement/properties
-    private boolean isPersonLinked (String personId) {
-        //check every agreement
-        // for (int i = 0; i < agreements.size(); i++) {
-        //     if(Agreements.get(i).getPropertyOwner().getPersonId().equals(personId) || agreements.get(i).getTenant().getPersonId().equals(personId)) {
-        //         return true;
-        //     }
-        //check every properties
-        // for (int i = 0; i < properties.size(); i++) {
-        //     if(){}
-        //     return false;
-        // }
+    private boolean isPersonLinked (Person person) {
+        //check properties related
+        if (person instanceof PropertyOwner) {
+            for (Property p : properties) {
+                if (p.getPropertyOwner() == person) {
+                    return true;
+                }
+            }
+        }
+        //check agreement (can be tenant or owner) 
+        for (Agreement a : agreements) {
+            if (a instanceof RentalAgreement) {
+                RentalAgreement r = (RentalAgreement) a; //switch to type rental agreement
+                if (r.isActive() && (r.getTenant() == person || r.getPropertyOwner() == person)) { //check if the agreement is still active and if the person is in it
+                    return true;
+                }
+            }
+        }
         return false;
         }
 
@@ -116,7 +127,7 @@ public class RealEstateCompany {
             return false;
         }
 
-        if (isPersonExist(person.getEmailAddress())) {
+        if (isPersonLinked(person)) {
             return false;
         }
         persons.remove(person);

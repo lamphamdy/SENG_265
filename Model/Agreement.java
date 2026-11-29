@@ -9,15 +9,17 @@ public abstract class Agreement {
     private double companyFeePercentage;
     private String agreementID;
     private LocalDate creationDate;
+    private Property property;
 
 
     // Constructor
 
     public Agreement(double companyFeePercentage, String agreementID, LocalDate creationDate) {
 
-        this.companyFeePercentage = companyFeePercentage;
-        this.agreementID = agreementID;
-        this.creationDate = creationDate;
+        setCompanyFeePercentage(companyFeePercentage);
+        setAgreementID(agreementID);
+        setcreationDate(creationDate);
+        setProperty(property);
 
     }
 
@@ -35,6 +37,10 @@ public abstract class Agreement {
         return this.creationDate;
     }
 
+    public Property property() {
+        return property;
+    }
+
     // Setter functions
 
     public void setCompanyFeePercentage(double percentage) {
@@ -49,5 +55,8 @@ public abstract class Agreement {
         this.creationDate = date;
     }
     
+    public void setProperty (Property property) {
+        this.property = property;
+    }
 }
 
