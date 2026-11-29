@@ -22,7 +22,7 @@ public class Main {
 
             switch (choice) {
                 case "1": registerClient(); break; 
-                //case "2": listClient(); break; 
+                case "2": listClient(); break; 
                 case "3": updateClient(); break; 
                 case "4": deleteClient(); break; 
                 case "0": running = false; break; 
@@ -102,11 +102,11 @@ public class Main {
             System.out.println("Error: " + e.getMessage());
         }
     }
-    // private static void listClient () {
-    //     for (Person p : company.getPersons()) {
-    //         System.out.println(p);
-    //     }
-    // }
+    private static void listClient () {
+        for (Person p : company.getPersons()) {
+            System.out.println(p);
+        }
+    }
     private static void updateClient () {
 }
     private static void deleteClient () {}
