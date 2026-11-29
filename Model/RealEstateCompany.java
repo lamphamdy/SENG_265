@@ -1,6 +1,6 @@
 package Model;
-import java.time.LocalDate; //List's come from Java libaries, so we need to import them
-import java.util.ArrayList;
+import java.util.ArrayList; //List's come from Java libaries, so we need to import them
+import java.util.Comparator;
 import java.util.List;
 
 public class RealEstateCompany {
@@ -310,61 +310,7 @@ public class RealEstateCompany {
         return rental;
     }
 
-   // FR-04: Sell a property
 
-public void sellProperty(String propertyID, String sellerID, String buyerID, double salePrice) {
-
-    Property property = findProperty(propertyID);
-
-    //Checks if property exists
-    if (property == null) {
-        throw new IllegalArgumentException("Property not found");
-    }
-
-    // Checking if property is available
-    if (property.getPropertyStatus() != PropertyStatus.AVAILABLE) {
-        throw new IllegalArgumentException("Property is not available");
-    }
-
-    // establishing buyer and sellers
-    Person seller = findPerson(sellerID);
-    Person buyer = findPerson(buyerID);
-
-    //Checking if seller owns the property
-    if (seller == null || seller != property.getPropertyOwner()) {
-        throw new IllegalArgumentException("Seller is not the property owner");
-    }
-    //Checking if buyer is registered
-    if (buyer == null) {
-        throw new IllegalArgumentException("Buyer is not registered");
-    }
-    // Checking if buyer is a Property Owner
-    if (!(buyer instanceof PropertyOwner)) {
-        throw new IllegalArgumentException("Buyer must register as a property owner before sale.");
-    }
-    // Checking if sale price is a valid number
-    if (!Double.isFinite(salePrice) || salePrice < 0) {
-        throw new IllegalArgumentException("Invalid sale price");
-    }
-
-    // establishing new and old owners
-    PropertyOwner newOwner = (PropertyOwner) buyer;
-    PropertyOwner oldOwner = property.getPropertyOwner();
-
-    // setting commision prices and sellers net gain
-    double commission = salePrice * oldOwner.getCommissionAgreementRate();
-    double sellerNetAmount = salePrice - commission;
-
-    // set buyer to new property owner, set property status to sold, set price to salPrice
-    property.setPropertyOwner(newOwner);
-    property.setPropertyStatus(PropertyStatus.SOLD);
-    property.setPrice(salePrice);
-
-    System.out.println("Property successfully sold");
-    System.out.println("Commission: $" + commission);
-    System.out.println("Seller's net amount: $" + sellerNetAmount);
-    System.out.println("New owner ID: " + newOwner.getPersonId());
-}
     
 }
 
