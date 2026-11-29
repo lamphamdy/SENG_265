@@ -1,7 +1,8 @@
 package Model;
-import java.util.ArrayList; //List's come from Java libaries, so we need to import them
-import java.util.Comparator;
+import java.time.LocalDate; //List's come from Java libaries, so we need to import them
+import java.util.ArrayList;
 import java.util.List;
+
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
