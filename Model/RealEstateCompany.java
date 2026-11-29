@@ -3,7 +3,6 @@ import java.time.LocalDate; //List's come from Java libaries, so we need to impo
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
     private List<Person> persons;
