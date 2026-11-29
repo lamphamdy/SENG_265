@@ -12,14 +12,17 @@ public class RentalAgreement extends Agreement {
     private PaymentFrequency paymentFrequency;
 
     public RentalAgreement (double companyFeePercentage, String agreementID, LocalDate creationDate,
-                            Tenant tenant, PropertyOwner propertyOwner, LocalDate contractStarDate,
+                            Tenant tenant, PropertyOwner propertyOwner, LocalDate contractStartDate,
                             LocalDate contractEndDate, double agreedMonthlyRent, double securityDepositAmount,
                             PaymentFrequency paymentFrequency) {
         super(companyFeePercentage, agreementID, creationDate);
         setTenant(tenant);
         setPropertyOwner(propertyOwner);
-        setContractStartDate(contractStarDate);
+        setContractStartDate(contractStartDate);
         setContractEndDate(contractEndDate);
+        if (contractEndDate.isBefore(contractStartDate)) {
+            throw new IllegalArgumentException("End date can't be before start date");
+        }
         setAgreedMonthlyRent(agreedMonthlyRent);
         setSecurityDepositAmount(securityDepositAmount);
         setPaymentFrequency(paymentFrequency);
@@ -66,56 +69,56 @@ public class RentalAgreement extends Agreement {
     }
 
     //setters
-    public Tenant setTenant(Tenant tenant) {
+    public void setTenant(Tenant tenant) {
         if (tenant == null) {
             throw new IllegalArgumentException("Tenant can't be empty");
         }
-        return this.tenant = tenant;
+        this.tenant = tenant;
     }
 
-    public PropertyOwner setPropertyOwner(PropertyOwner propertyOwner) {
+    public void setPropertyOwner(PropertyOwner propertyOwner) {
         if (propertyOwner == null) {
             throw new IllegalArgumentException("PropertyOwner can't be empty");
         }
-        return this.propertyOwner = propertyOwner;
+        this.propertyOwner = propertyOwner;
     }
 
-    public LocalDate setContractStartDate(LocalDate contractStartDate) {
+    public void setContractStartDate(LocalDate contractStartDate) {
         if (contractStartDate == null) {
             throw new IllegalArgumentException("Contract start date can't be empty");
         }
-        return this.contractStartDate = contractStartDate;
+        this.contractStartDate = contractStartDate;
     }
 
-    public LocalDate setContractEndDate(LocalDate contractEndDate) {
+    public void setContractEndDate(LocalDate contractEndDate) {
         if (contractEndDate == null) {
             throw new IllegalArgumentException("Contract end date can't be empty");
         }
-        return this.contractEndDate = contractEndDate;
+        this.contractEndDate = contractEndDate;
     }
 
-    public double setAgreedMonthlyRent(double agreedMonthlyRent) {
+    public void setAgreedMonthlyRent(double agreedMonthlyRent) {
         if (agreedMonthlyRent <= 0) {
-            throw new IllegalArgumentException("Agreed monthly rent can't be less than 0");
+            throw new IllegalArgumentException("Agreed monthly rent must be greater than 0");
         }
-        return this.agreedMonthlyRent = agreedMonthlyRent;
+        this.agreedMonthlyRent = agreedMonthlyRent;
     }
 
-    public double setSecurityDepositAmount(double securityDepositAmount) {
+    public void setSecurityDepositAmount(double securityDepositAmount) {
         if (securityDepositAmount < 0) {
             throw new IllegalArgumentException("Security deposit amount can't be negative");
         }
-        return this.securityDepositAmount = securityDepositAmount;
+        this.securityDepositAmount = securityDepositAmount;
     }
 
-    public PaymentFrequency setPaymentFrequency(PaymentFrequency paymentFrequency) {
+    public void setPaymentFrequency(PaymentFrequency paymentFrequency) {
         if (paymentFrequency == null) {
             throw new IllegalArgumentException("Payment Frequency can't be empty");
         }
-        return this.paymentFrequency = paymentFrequency;
+        this.paymentFrequency = paymentFrequency;
     }
 
-    //check if the agreement are still valid
+    //check if the agreement are still valid today
     public boolean isActive() {
         LocalDate today = LocalDate.now();
         if (today.isBefore(contractStartDate) || today.isAfter(contractEndDate)) {

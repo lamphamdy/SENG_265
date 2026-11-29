@@ -1,6 +1,7 @@
 package Model;
 import java.util.ArrayList; //List's come from Java libaries, so we need to import them
 import java.util.List;
+import java.time.LocalDate;
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
@@ -8,6 +9,7 @@ public class RealEstateCompany {
     private List<Property> properties;
     private List<Agreement> agreements;
     private int nextPersonNumber = 1;
+    private int nextAgreementNumber = 1;
 
     public RealEstateCompany(String name) {
         this.name = name;
@@ -126,7 +128,7 @@ public class RealEstateCompany {
         if (person == null) {
             return false;
         }
-
+        //check if the person is linked to any agreement/properties
         if (isPersonLinked(person)) {
             return false;
         }
@@ -234,7 +236,7 @@ public class RealEstateCompany {
     
     // register building
 
-    public void registerBuildling(Building building) {
+    public void registerBuilding(Building building) {
         properties.add(building);
     }
 
@@ -250,5 +252,65 @@ public class RealEstateCompany {
         properties.remove(building);
 
         }
+    
+    //find Property by looking at Property ID
+    public Property findProperty (String propertyId) {
+        for (Property p : properties) {
+            if (p.getPropertyId().equals(propertyId)) {
+                return p;
+            }
+        }
+        return null;
     }
+    //generate agreement id
+    private String generateAgreementId() {
+        String id = String.format("A-%04d", nextAgreementNumber);
+        nextAgreementNumber++;
+        return id;
+    }
+
+    //FR-03: Rent an available property to a tenant
+    public RentalAgreement rentProperty(String propertyId, String tenantId, LocalDate startDate, LocalDate endDate,
+                                         double monthlyRent, double deposit, PaymentFrequency frequency, double companyFeePercentage) {
+        Property property = findProperty(propertyId);
+        if (property == null) {
+            throw new IllegalArgumentException("Property not found");
+        }
+        if (property instanceof Building) {
+            throw new IllegalArgumentException("A building cannot be rented");
+        }
+
+        //make sure it is available and offered for rent
+        if (property.getPropertyType() != PropertyType.FOR_RENT) {
+            throw new IllegalArgumentException("This property is not offered for rent");
+        }
+
+        if (property.getPropertyStatus() != PropertyStatus.AVAILABLE) {
+            throw new IllegalArgumentException("This property is not available");
+        }
+
+        //Check if person exits and is a tenant
+        Person person = findPerson(tenantId);
+        if (person == null) {
+            throw new IllegalArgumentException("Tenant does not exist");
+        }
+        if (!(person instanceof Tenant)) {
+            throw new IllegalArgumentException("This person is not a tenant");
+        }
+        Tenant tenant = (Tenant) person; // switch type to person
+
+        //Create the agreement
+        RentalAgreement rental = new RentalAgreement(companyFeePercentage, generateAgreementId(), LocalDate.now(), tenant, property.getPropertyOwner(), startDate, endDate, monthlyRent, deposit, frequency);
+
+        agreements.add(rental);
+        property.setPropertyStatus(PropertyStatus.RENTED);
+
+        return rental;
+    }
+
+
+    
+}
+
+
 

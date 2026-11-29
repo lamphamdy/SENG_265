@@ -34,7 +34,7 @@ public abstract class Property {
     
     // getter functions
 
-    public String getPropertyID() {
+    public String getPropertyId() {
         return this.propertyID;
     }
 
