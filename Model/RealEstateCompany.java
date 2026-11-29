@@ -360,13 +360,46 @@ public void sellProperty(String propertyID, String sellerID, String buyerID, dou
     property.setPropertyStatus(PropertyStatus.SOLD);
     property.setPrice(salePrice);
 
-    System.out.println("Property successfully sold");
-    System.out.println("Commission: $" + commission);
-    System.out.println("Seller's net amount: $" + sellerNetAmount);
-    System.out.println("New owner ID: " + newOwner.getPersonId());
+   // make sure to add a section in the CLI for stating the commission and sellerNetAmount
 }
-    
-}
+    //FR-06 REPORT TRANSACTION PERIOD
+    public ArrayList<Agreement> reportTransations(LocalDate startDate, LocalDate endDate, 
+    boolean includeRentals, boolean includeSales) {
 
+
+        // throw illegalargumentexception if startdate is after enddate
+        if (startDate.isAfter(endDate)) {
+            throw new IllegalArgumentException("Invalid date range");
+        }
+
+        // initialize new array with valid transactions
+        ArrayList<Agreement> transactions = new ArrayList<>();
+
+        // iterating through all the agreements
+        for (int i = 0; i < agreements.size(); i++) {
+
+            // date of current iteration of agreement
+            LocalDate transactionDate = agreements.get(i).getCreationDate();
+
+            // checking if current transaction date is within the boundary
+            if (transactionDate.isBefore(startDate) || transactionDate.isAfter(endDate)) {
+                continue;
+            }
+
+            // add rental agreement if includeRentals is true
+            if (includeRentals && agreements.get(i) instanceof RentalAgreement) {
+                transactions.add(agreements.get(i));
+            }
+            // add sale agreement if includeSales is true
+            if (includeSales && agreements.get(i) instanceof SaleAgreement) {
+                transactions.add(agreements.get(i));
+            }
+                //make sure to add a section in the CLI for if the list has a length of zero
+        }
+        
+        return transactions;
+    }
+
+}
 
 
