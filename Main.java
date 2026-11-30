@@ -21,7 +21,7 @@ public class Main {
             System.out.println("4. Delete client");
             System.out.println("5. Rent a property");
             System.out.println("6. List all properties");
-            System.out.println("7. search for properties");
+            System.out.println("7. Search for properties");
             System.out.println("8. Estimate rent based on city zone");
             System.out.println("9. Register a property");
             System.out.println("10. Sell a property");
