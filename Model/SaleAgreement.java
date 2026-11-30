@@ -8,14 +8,14 @@ public class SaleAgreement extends Agreement {
 
     private LocalDate saleDate;
     private double agreedSalePrice;
-    private String deedTransferNumber;
+    private int deedTransferNumber;
 
     // Constructor
 
     public SaleAgreement(double companyFeePercentage,
         String agreementID, LocalDate creationDate,
         LocalDate saleDate, double agreedSalePrice,
-        String deedTransferNumber) {
+        int deedTransferNumber) {
 
         super(companyFeePercentage, agreementID, creationDate);
 
@@ -34,7 +34,7 @@ public class SaleAgreement extends Agreement {
         return this.agreedSalePrice;
     }
 
-    public String getDeedTransferNumber() {
+    public int getDeedTransferNumber() {
         return this.deedTransferNumber;
     }
 
@@ -48,7 +48,19 @@ public class SaleAgreement extends Agreement {
         this.agreedSalePrice = agreedSalePrice;
     }
 
-    public void setDeedTransferNumber(String deedTransferNumber) {
+    public void setDeedTransferNumber(int deedTransferNumber) {
         this.deedTransferNumber = deedTransferNumber;
+    }
+
+    // Calculate company commission
+
+    public double getCommission() {
+        return agreedSalePrice * getCompanyFeePercentage();
+    }
+
+    // Calculate seller's net amount
+
+    public double getOwnerNetAmount() {
+        return agreedSalePrice - getCommission();
     }
 }
