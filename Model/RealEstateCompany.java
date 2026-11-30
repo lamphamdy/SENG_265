@@ -1,8 +1,8 @@
 package Model;
 import java.time.LocalDate; //List's come from Java libaries, so we need to import them
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Comparator;;
+import java.util.Comparator;
+import java.util.List;;
 
 public class RealEstateCompany {
     private String name; //Composition must have a list inside main class
@@ -318,7 +318,7 @@ public class RealEstateCompany {
 
     // FR-04: Sell a property
 
-public void sellProperty(String propertyID, String sellerID, String buyerID, double salePrice) {
+public SaleAgreement sellProperty(String propertyID, String sellerID, String buyerID, double salePrice, int deedTransferNumber)  {
 
     Property property = findProperty(propertyID);
 
@@ -352,24 +352,36 @@ public void sellProperty(String propertyID, String sellerID, String buyerID, dou
     if (!Double.isFinite(salePrice) || salePrice < 0) {
         throw new IllegalArgumentException("Invalid sale price");
     }
+    // Check if deed transfer number is valid
+    if (deedTransferNumber <= 0) {
+        throw new IllegalArgumentException("deed transfer number is required");
+        }
+  
 
     // establishing new and old owners
     PropertyOwner newOwner = (PropertyOwner) buyer;
     PropertyOwner oldOwner = property.getPropertyOwner();
 
-    // setting commision prices and sellers net gain
-    double commission = salePrice * oldOwner.getCommissionAgreementRate();
-    double sellerNetAmount = salePrice - commission;
+    // creating sale agreement
+    SaleAgreement sale = new SaleAgreement(oldOwner.getCommissionAgreementRate(), generateAgreementId(), LocalDate.now(), 
+    LocalDate.now(), salePrice, deedTransferNumber);
+
+    // Register sale agreement
+    sale.setProperty(property);
+    agreements.add(sale);
 
     // set buyer to new property owner, set property status to sold, set price to salPrice
     property.setPropertyOwner(newOwner);
     property.setPropertyStatus(PropertyStatus.SOLD);
     property.setPrice(salePrice);
 
+    return sale;
+
    // make sure to add a section in the CLI for stating the commission and sellerNetAmount
+
 }
     //FR-06 REPORT TRANSACTION PERIOD
-    public ArrayList<Agreement> reportTransations(LocalDate startDate, LocalDate endDate, 
+    public ArrayList<Agreement> reportTransactions(LocalDate startDate, LocalDate endDate, 
     boolean includeRentals, boolean includeSales) {
 
 
@@ -460,7 +472,131 @@ public void sellProperty(String propertyID, String sellerID, String buyerID, dou
         return new RentEstimate(suggestedRent, managementFee, maintenanceCost);
     }
 
+    // FR-09: Modify a property
+    public void modifyProperty(String propertyID, Integer area, Integer rooms, Integer bathrooms, CityZone zone, Double price) {
+
+    Property property = findProperty(propertyID);
+
+    // Check if property exists
+    if (property == null) {
+        throw new IllegalArgumentException("Property not found");
+    }
+
+    // Check if property is rented or sold
+    if (property.getPropertyStatus() == PropertyStatus.RENTED ||
+        property.getPropertyStatus() == PropertyStatus.SOLD) {
+        throw new IllegalArgumentException("Property is already rented or sold");
+    }
+
+    // validating area
+    if (area != null && area <= 0) {
+        throw new IllegalArgumentException("Area must be positive");
+    }
+
+    // validating number of rooms
+    if (rooms != null && rooms < 0) {
+        throw new IllegalArgumentException("Invalid number of rooms");
+    }
+
+    //validating number of bathroom
+    if (bathrooms != null && bathrooms < 0) {
+        throw new IllegalArgumentException("Invalid number of bathrooms");
+    }
+
+    // validating price
+    if (price != null && (!Double.isFinite(price) || price <= 0)) {
+        throw new IllegalArgumentException("Invalid price");
+    }
+
+    // modifying non-null values
+    if (area != null) {
+        property.setSquareMetersArea(area);
+    }
+
+    if (rooms != null) {
+        property.setTotalRooms(rooms);
+    }
+
+    if (bathrooms != null) {
+        property.setTotalBathrooms(bathrooms);
+    }
+
+    if (zone != null) {
+        property.setZone(zone);
+    }
+
+    if (price != null) {
+        property.setPrice(price);
+    }
+}
     
+    // FR-09: Delete a property
+    public void deleteProperty(String propertyID) {
+
+    Property property = findProperty(propertyID);
+
+    // Check if property exists
+    if (property == null) {
+        throw new IllegalArgumentException("Property not found");
+    }
+
+    // Check if property is rented or sold
+    if (property.getPropertyStatus() == PropertyStatus.RENTED ||
+        property.getPropertyStatus() == PropertyStatus.SOLD) {
+
+        throw new IllegalArgumentException("Property is being rented or has been sold");
+    }
+
+    // Delete a house
+    if (property instanceof House) {
+
+        House house = (House) property;
+        removeHouse(house);
+
+    // Delete an apartment
+    } else if (property instanceof Apartment) {
+
+        Apartment apartment = (Apartment) property;
+
+        // remove apartment from building
+        for (int i = 0; i < properties.size(); i++) {
+
+            if (properties.get(i) instanceof Building) {
+
+                Building building = (Building) properties.get(i);
+
+                // if current iteration of apartment in building equals the apartment, remove it
+                if (building.getApartments().contains(apartment)) {
+
+                    removeApartment(apartment, building.getBuildingID());
+                    return;
+                }
+            }
+        }
+        // throw error if apartment not found
+        throw new IllegalArgumentException("Apartment building not found");
+
+    // Delete a building
+    } else if (property instanceof Building) {
+
+        Building building = (Building) property;
+
+        // Check if any apartments are rented or sold
+        for (int i = 0; i < building.getApartments().size(); i++) {
+
+            Apartment apartment = building.getApartments().get(i);
+
+            if (apartment.getPropertyStatus() == PropertyStatus.RENTED ||
+                apartment.getPropertyStatus() == PropertyStatus.SOLD) {
+
+                //if any of the apartments in the building are being rented or sold, throw exception
+                throw new IllegalArgumentException("Apartments inside building are either being rented or sold");
+            }
+        }
+
+        removeBuilding(building);
+    }
+}
 }
 
 
