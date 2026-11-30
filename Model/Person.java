@@ -46,7 +46,7 @@ public abstract class Person {
 
     @Override //override the usual format if not it will print out memory code
     public String toString() {
-        return getPersonId() + " | " + getFirstName() + " " + getLastName() + " | " + getEmailAddress() + " | " + getPhoneNumber();
+        return getPersonId() + " | " + getFirstName() + " " + getLastName() + " | " + getPrimaryAddress() + " | " + getEmailAddress() + " | " + getPhoneNumber();
     }
 
     //change the PersonId only if it is null, so that it cannot be changed once it is set
