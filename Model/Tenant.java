@@ -35,15 +35,15 @@ public class Tenant extends Person{
     }
 
     public void setCreditRatingScore (int creditRatingScore) {
-        if (creditRatingScore < 300 || creditRatingScore > 900) {
-            throw new IllegalArgumentException("");
+        if (creditRatingScore < 300 && creditRatingScore > 900) {
+            throw new IllegalArgumentException("Credit score must between 300 and 900");
         }
         this.creditRatingScore = creditRatingScore;
     }
 
     public void setEmergencyContact (String emergencyContact) {
-        if (emergencyContact == null || emergencyContact.isBlank()) {
-            throw new IllegalArgumentException("");
+        if (emergencyContact == null || emergencyContact.isBlank() || !emergencyContact.matches(".*[0-9]{10}.*")) {
+            throw new IllegalArgumentException("Emergency contact must include a 10-digit phoen number");
         }
         this.emergencyContact = emergencyContact;
     }
