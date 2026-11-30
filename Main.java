@@ -67,57 +67,48 @@ public class Main {
     // Register tenants
     company.registerPerson(new Tenant("Bob", "Joe", "5678 Road Road",
         "6043333333", "bobjoe@gmail.com",
-        EmploymentStatus.EMPLOYED, 750, "Joe Smith"));
+        EmploymentStatus.EMPLOYED, 750, "Joe Smith 6048888888"));
 
     company.registerPerson(new Tenant("Joe", "Bob", "8765 Court Court",
         "6034444444", "joebob@gmail.com",
-        EmploymentStatus.STUDENT, 700, "Bob Smith"));
+        EmploymentStatus.STUDENT, 700, "Bob Smith 6047777777"));
 
     // Retrieve property owners
     PropertyOwner john = (PropertyOwner) company.findPerson("P-0001");
     PropertyOwner jane = (PropertyOwner) company.findPerson("P-0002");
 
     // Register houses
-    company.registerHouse(new House("H-001", PropertyType.FOR_RENT,
-        120, 4, 2, PropertyStatus.AVAILABLE, CityZone.URBAN,
-        john, 2500, "100 Apple Street", 2005, 2));
+    company.registerHouse(new House("H-001", PropertyType.FOR_RENT,120, 4, 2, PropertyStatus.AVAILABLE, 
+    CityZone.URBAN, john, 2500, "123 Fortnite Avenue", 2005, 2));
 
-    company.registerHouse(new House("H-002", PropertyType.FOR_SALE,
-        200, 5, 3, PropertyStatus.AVAILABLE, CityZone.SUBURBAN,
-        jane, 600000, "200 Banana Street", 2010, 2));
+    company.registerHouse(new House("H-002", PropertyType.FOR_SALE, 200, 5, 3, PropertyStatus.AVAILABLE,
+     CityZone.SUBURBAN, jane, 600000, "566 Sigma Street", 2010, 2));
 
-    company.registerHouse(new House("H-003", PropertyType.FOR_RENT,
-        80, 3, 1, PropertyStatus.AVAILABLE, CityZone.RURAL,
-        john, 1500, "300 Orange Street", 1990, 1));
+    company.registerHouse(new House("H-003", PropertyType.FOR_RENT, 80, 3, 1, PropertyStatus.AVAILABLE, 
+    CityZone.RURAL, john, 1500, "888 Battle Royale Road", 1990, 1));
 
     // Register buildings
-    company.registerBuilding(new Building("B-001", PropertyType.FOR_RENT,
-        500, 10, 4, PropertyStatus.AVAILABLE, CityZone.URBAN,
-        john, 1000000, "Bob Apartments", "400 Potato Street",
-        "BL-001", new ArrayList<Apartment>()));
+    company.registerBuilding(new Building("B-001", PropertyType.FOR_RENT,500, 10, 4, PropertyStatus.AVAILABLE, 
+    CityZone.URBAN, john, 1000000, "Bob Apartments", "422 Epic Gamer Street", "BL-001",
+     new ArrayList<Apartment>()));
 
-    company.registerBuilding(new Building("B-002", PropertyType.FOR_SALE,
-        600, 12, 6, PropertyStatus.AVAILABLE, CityZone.SUBURBAN,
-        jane, 1500000, "Joe Apartments", "500 Tomato Street",
-        "BL-002", new ArrayList<Apartment>()));
+    company.registerBuilding(new Building("B-002", PropertyType.FOR_SALE, 600, 12, 6, PropertyStatus.AVAILABLE, 
+    CityZone.SUBURBAN, jane, 1500000, "Joe Apartments", "049 Ubisoft Grove", "BL-002", 
+    new ArrayList<Apartment>()));
 
     // Register apartments in building 1
-    company.registerApartment(new Apartment("A-001", PropertyType.FOR_RENT,
-        60, 2, 1, PropertyStatus.AVAILABLE, CityZone.URBAN,
-        john, 1600, 101, 1), "BL-001");
+    company.registerApartment(new Apartment("A-001", PropertyType.FOR_RENT, 60, 2, 1, PropertyStatus.AVAILABLE, 
+    CityZone.URBAN, john, 1600, 101, 1), "BL-001");
 
-    company.registerApartment(new Apartment("A-002", PropertyType.FOR_SALE,
-        90, 3, 2, PropertyStatus.AVAILABLE, CityZone.URBAN,
-        john, 350000, 201, 2), "BL-001");
+    company.registerApartment(new Apartment("A-002", PropertyType.FOR_SALE, 90, 3, 2, PropertyStatus.AVAILABLE, 
+    CityZone.URBAN, john, 350000, 201, 2), "BL-001");
 
     // Register apartments in building 2
-    company.registerApartment(new Apartment("A-003", PropertyType.FOR_RENT,
-        75, 3, 1, PropertyStatus.AVAILABLE, CityZone.SUBURBAN,
-        jane, 1800, 101, 1), "BL-002");
+    company.registerApartment(new Apartment("A-003", PropertyType.FOR_RENT,  75, 3, 1, PropertyStatus.AVAILABLE, 
+    CityZone.SUBURBAN, jane, 1800, 101, 1), "BL-002");
 
-    company.registerApartment(new Apartment("A-004", PropertyType.FOR_SALE,
-        100, 4, 2, PropertyStatus.AVAILABLE, CityZone.SUBURBAN,
-        jane, 450000, 201, 2), "BL-002");
+    company.registerApartment(new Apartment("A-004", PropertyType.FOR_SALE,  100, 4, 2, PropertyStatus.AVAILABLE, 
+    CityZone.SUBURBAN, jane, 450000, 201, 2), "BL-002");
 }
     //Fr-01: Register Owner/Tenant
     private static void registerClient () {
@@ -460,15 +451,53 @@ public class Main {
             return;
         }
         for (Property p : company.getProperties()) {
-            System.out.printf("%s | %s | %s | $%.2f | %s%n",
-                p.getPropertyId(),
-                p.getPropertyType(),
-                p.getZone(),
-                p.getPrice(),
-                p.getPropertyStatus());
-        }
-    }
 
+        String address = "";
+
+        // check if p is a house
+        if (p instanceof House) {
+
+            House house = (House) p;
+            address = house.getPhysicalAddress();
+
+        // check if p is a building
+        } else if (p instanceof Building) {
+
+            Building building = (Building) p;
+            address = building.getBuildingAddress();
+
+        //check if p is an apartment
+        } else if (p instanceof Apartment) {
+
+            Apartment apartment = (Apartment) p;
+
+            // Find the building containing the apartment
+            for (Property b : company.getProperties()) {
+
+                if (b instanceof Building) {
+
+                    Building building = (Building) b;
+
+                    if (building.getApartments().contains(apartment)) {
+
+                        address = building.getBuildingAddress()
+                         + ", Unit " + apartment.getUnitNumber();
+
+                        break;
+                    }
+                }
+            }
+        }
+        
+    System.out.printf("%s | %s | %s | $%.2f | %s | %s%n",
+        p.getPropertyId(),
+        p.getPropertyType(),
+        p.getZone(),
+        p.getPrice(),
+        p.getPropertyStatus(),
+        address);
+    }
+}
     //FR-04: sell property
 
     public static void sellProperty() {
