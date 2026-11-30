@@ -296,12 +296,6 @@ public class RealEstateCompany {
             throw new IllegalArgumentException("This property is not available");
         }
 
-        if (property.getPropertyType() != PropertyType.FOR_SALE) {
-            throw new IllegalArgumentException("This property is not offered for sale");
-        }
-
-        
-
         //Check if person exits and is a tenant
         Person person = findPerson(tenantId);
         if (person == null) {
@@ -338,6 +332,12 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
     if (property.getPropertyStatus() != PropertyStatus.AVAILABLE) {
         throw new IllegalArgumentException("Property is not available");
     }
+
+    //checking id property is for sale
+    if (property.getPropertyType() != PropertyType.FOR_SALE) {
+        throw new IllegalArgumentException("Property is not for sale");
+    }
+
 
     // establishing buyer and sellers
     Person seller = findPerson(sellerID);
@@ -466,7 +466,7 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
         
         CityZone zone = property.getZone();
         if(!zone.hasRateData()) {
-            throw new IllegalArgumentException("This zone has not rate data");
+            throw new IllegalArgumentException("This zone has no rate data");
         }
         double area = property.getSquareMetersArea();
         if (area <= 0) {
