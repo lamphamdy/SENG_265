@@ -7,9 +7,9 @@ public class Tenant extends Person{
 
     public Tenant(String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus employmentStatus, int creditRatingScore, String emergencyContact) {
         super(firstName, lastName, primaryAddress, phoneNumber, emailAddress);
-        this.employmentStatus = employmentStatus;
-        this.creditRatingScore = creditRatingScore;
-        this.emergencyContact = emergencyContact;
+        setEmploymentStatus(employmentStatus);
+        setCreditRatingScore(creditRatingScore);
+        setEmergencyContact(emergencyContact);
     }
 
     //GETTER
@@ -35,7 +35,7 @@ public class Tenant extends Person{
     }
 
     public void setCreditRatingScore (int creditRatingScore) {
-        if (creditRatingScore < 300 && creditRatingScore > 900) {
+        if (creditRatingScore < 300 || creditRatingScore > 900) {
             throw new IllegalArgumentException("Credit score must between 300 and 900");
         }
         this.creditRatingScore = creditRatingScore;

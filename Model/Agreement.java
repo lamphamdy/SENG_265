@@ -18,8 +18,7 @@ public abstract class Agreement {
 
         setCompanyFeePercentage(companyFeePercentage);
         setAgreementID(agreementID);
-        setcreationDate(creationDate);
-        setProperty(property);
+        setCreationDate(creationDate);
 
     }
 
@@ -54,7 +53,7 @@ public abstract class Agreement {
         this.agreementID = ID;
     }
 
-    public void setcreationDate(LocalDate date) {
+    public void setCreationDate(LocalDate date) {
         this.creationDate = date;
     }
     
