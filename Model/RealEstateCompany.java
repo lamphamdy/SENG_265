@@ -296,6 +296,12 @@ public class RealEstateCompany {
             throw new IllegalArgumentException("This property is not available");
         }
 
+        if (property.getPropertyType() != PropertyType.FOR_SALE) {
+            throw new IllegalArgumentException("This property is not offered for sale");
+        }
+
+        
+
         //Check if person exits and is a tenant
         Person person = findPerson(tenantId);
         if (person == null) {
@@ -350,7 +356,7 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
         throw new IllegalArgumentException("Buyer must register as a property owner before sale.");
     }
     // Checking if sale price is a valid number
-    if (!Double.isFinite(salePrice) || salePrice < 0) {
+    if (!Double.isFinite(salePrice) || salePrice <= 0) {
         throw new IllegalArgumentException("Invalid sale price");
     }
     // Check if deed transfer number is valid
