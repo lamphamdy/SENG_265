@@ -310,6 +310,7 @@ public class RealEstateCompany {
         RentalAgreement rental = new RentalAgreement(companyFeePercentage, generateAgreementId(), LocalDate.now(), 
         tenant, property.getPropertyOwner(), startDate, endDate, monthlyRent, deposit, frequency);
 
+        rental.setProperty(property);
         agreements.add(rental);
         property.setPropertyStatus(PropertyStatus.RENTED);
 
@@ -451,7 +452,7 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
     public RentEstimate estimateRent (String propertyId) {
         Property property = findProperty(propertyId);
         if (property == null) {
-            throw new IllegalArgumentException("Property can't be empty");
+            throw new IllegalArgumentException("Property not found");
         }
         if (property instanceof Building) {
             throw new IllegalArgumentException("Estimation are for houses and apartments, not buildings");

@@ -18,32 +18,34 @@ public abstract class Agreement {
 
         setCompanyFeePercentage(companyFeePercentage);
         setAgreementID(agreementID);
-        setcreationDate(creationDate);
-        setProperty(property);
+        setCreationDate(creationDate);
 
     }
 
     // Getter functions
 
     public double getCompanyFeePercentage() {
-        return this.companyFeePercentage;
+        return companyFeePercentage;
     }
 
     public String getAgreementID() {
-        return this.agreementID;
+        return agreementID;
     }
 
     public LocalDate getCreationDate() {
-        return this.creationDate;
+        return creationDate;
     }
 
-    public Property property() {
+    public Property getProperty() {
         return property;
     }
 
     // Setter functions
 
     public void setCompanyFeePercentage(double percentage) {
+        if (percentage < 0 || percentage > 1) {
+            throw new IllegalArgumentException("Commission rate must between 0 and 1");
+        }
         this.companyFeePercentage = percentage;
     }
 
@@ -51,11 +53,14 @@ public abstract class Agreement {
         this.agreementID = ID;
     }
 
-    public void setcreationDate(LocalDate date) {
+    public void setCreationDate(LocalDate date) {
         this.creationDate = date;
     }
     
     public void setProperty (Property property) {
+        if (property == null) {
+            throw new IllegalArgumentException("Agreement must be linked to a property");
+        }
         this.property = property;
     }
 }

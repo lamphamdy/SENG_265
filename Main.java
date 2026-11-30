@@ -151,7 +151,7 @@ public class Main {
                 //Create the owner
                 person = new PropertyOwner(firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxId, preferredPayoutMethod, commissionAgreementRate);
             } else {
-                System.out.print("Emergency Contact: ");
+                System.out.print("Emergency Contact (name and 10-digit phone number): ");
                 String emergencyContact = input.nextLine();
 
                 System.out.print("Employment Status (EMPLOYED, UNEMPLOYED, STUDENT, RETIRED): ");
