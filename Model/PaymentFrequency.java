@@ -4,5 +4,5 @@ public enum PaymentFrequency {
     WEEKLY,
     MONTHLY,
     QUARTERLY,
-    ANUALLY,
+    ANNUALLY,
 }

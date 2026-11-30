@@ -227,10 +227,8 @@ public class Main {
             CityZone zone = CityZone.valueOf(input.nextLine().trim().toUpperCase());
 
             // Specify Property Owner ID
-            System.out.print("Property Owner ID");
+            System.out.print("Property Owner ID: ");
             String ownerID = input.nextLine().trim();
-
-
 
             // Checking if Property Owner is registered
             Person person = company.findPerson(ownerID);
@@ -240,8 +238,6 @@ public class Main {
             }
 
             PropertyOwner owner = (PropertyOwner) person;
-
-
 
             // specify price
             System.out.print("Price: ");
@@ -301,7 +297,7 @@ public class Main {
                 } else if (type.equals("A")) {
 
                     // specify buildling ID
-                    System.out.print("Building ID; ");
+                    System.out.print("Building ID: ");
                     String buildingID = input.nextLine().trim();
 
                     // checking if building is registered
@@ -398,6 +394,7 @@ public class Main {
 
                     // add building to properties listings
                     company.registerBuilding(building);
+                    System.out.println("Building registered");
                 }
             } catch (IllegalArgumentException e) {
                 System.out.println("Invalid Input: " + e.getMessage());
@@ -425,7 +422,7 @@ public class Main {
             System.out.print("Security deposit: ");
             double deposit = Double.parseDouble(input.nextLine().trim());
 
-            System.out.print("Payment frequency (MONTHLY, QUARTERLY, ANNUALLY): ");
+            System.out.print("Payment frequency (WEEKLY, MONTHLY, QUARTERLY, ANNUALLY): ");
             PaymentFrequency frequency = PaymentFrequency.valueOf(input.nextLine().trim().toUpperCase());
 
             System.out.print("Company commission rate (example: 0.1 for 10%): ");

@@ -333,6 +333,12 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
         throw new IllegalArgumentException("Property is not available");
     }
 
+    //checking id property is for sale
+    if (property.getPropertyType() != PropertyType.FOR_SALE) {
+        throw new IllegalArgumentException("Property is not for sale");
+    }
+
+
     // establishing buyer and sellers
     Person seller = findPerson(sellerID);
     Person buyer = findPerson(buyerID);
@@ -350,7 +356,7 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
         throw new IllegalArgumentException("Buyer must register as a property owner before sale.");
     }
     // Checking if sale price is a valid number
-    if (!Double.isFinite(salePrice) || salePrice < 0) {
+    if (!Double.isFinite(salePrice) || salePrice <= 0) {
         throw new IllegalArgumentException("Invalid sale price");
     }
     // Check if deed transfer number is valid
@@ -460,7 +466,7 @@ public SaleAgreement sellProperty(String propertyID, String sellerID, String buy
         
         CityZone zone = property.getZone();
         if(!zone.hasRateData()) {
-            throw new IllegalArgumentException("This zone has not rate data");
+            throw new IllegalArgumentException("This zone has no rate data");
         }
         double area = property.getSquareMetersArea();
         if (area <= 0) {

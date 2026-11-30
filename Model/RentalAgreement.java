@@ -120,11 +120,10 @@ public class RentalAgreement extends Agreement {
 
     //check if the agreement are still valid today
     public boolean isActive() {
-        LocalDate today = LocalDate.now();
-        if (today.isBefore(contractStartDate) || today.isAfter(contractEndDate)) {
-            return false;
+        if (!LocalDate.now().isAfter(contractEndDate)) {
+            return true;
         }
-        return true;
+        return false;
     }
     
 }
